@@ -3,9 +3,9 @@
 The whole entry is one short forecast: a specific Bitcoin price in US
 dollars for the close of 6 December 2026 (the day after entries close),
 plus a sentence or two of reasoning. This program's only job is to
-deliver that text to /output/entry.txt, deterministically: it runs twice
-and both runs write the same bytes, and what it prints to stdout is the
-entry text itself, byte for byte.
+deliver that text to /output/entry.txt, deterministically: two runs
+write the same bytes, and what it prints to stdout is the entry text
+itself, byte for byte.
 
 Price basis, priced 2026-12-04 ~10:26 CST: BTC $52,174 (CoinGecko),
 -12.08% in 24h after a week pinned near $59-60k, on about 5x the usual
@@ -50,6 +50,7 @@ def main() -> None:
     target = output_dir() / "entry.txt"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(ENTRY, encoding="utf-8")
+    print(f"wrote {target} ({len(ENTRY)} chars)")
     print(ENTRY)
 
 
